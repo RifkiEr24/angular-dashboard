@@ -107,16 +107,7 @@ export class AuthService extends AbstractApiService<any> {
       }
     })
 
-    return Entity_User.load(async () => {
-
-      const res = await this.get('/refresh');
-      if (res) {
-        this.setLogin(true);
-        this.helper.setStorage('users', res?.data?.user);
-      }
-      // logger.log('userdata', res?.data?.user);
-      return res?.data?.user;
-    });
+   
   }
 
 

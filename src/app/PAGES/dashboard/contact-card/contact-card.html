@@ -1,0 +1,25 @@
+<div
+  [appHighlightFavorite]="contact.favorite"
+  class="rounded-xl border border-gray-200 bg-white p-4 flex items-center justify-between">
+  <div>
+    <div class="font-semibold text-gray-800">
+      {{ contact.name | uppercase }}
+      @if (contact.favorite) {
+        <i class="pi pi-star-fill text-yellow-500 text-xs ml-1"></i>
+      }
+    </div>
+    <div class="text-sm text-gray-500">{{ contact.email }}</div>
+    <div class="text-sm text-gray-500">{{ contact.phone | formatPhone }}</div>
+    <div class="text-xs text-gray-400 mt-1">Ditambahkan {{ contact.createdAt | date: 'dd MMM yyyy, HH:mm' }}</div>
+  </div>
+  <div class="flex items-center gap-4">
+    <label class="flex items-center gap-2 text-sm text-gray-700">
+      <input
+        type="checkbox"
+        [checked]="contact.favorite"
+        (change)="onToggleFavorite.emit(contact.id)" />
+      Favorite
+    </label>
+    <app-button variant="danger" (onClick)="onDelete.emit(contact.id)">Delete</app-button>
+  </div>
+</div>

@@ -1,5 +1,4 @@
 <div class="min-h-screen bg-gray-100">
-  <!-- Navbar -->
   <nav class="bg-white shadow-sm">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2">
@@ -24,8 +23,73 @@
     </div>
   </nav>
 
-  <!-- Content -->
   <main class="max-w-6xl mx-auto px-4 py-10">
-    <h1 class="text-2xl font-semibold text-gray-800">this is dashboard</h1>
+    <div class="mt-8 grid gap-8 md:grid-cols-2">
+      <div class="bg-white rounded-2xl shadow-sm p-6">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Tambah Kontak</h2>
+        <form [formGroup]="form" (ngSubmit)="addContact()" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Nama</label>
+            <input
+              formControlName="name"
+              class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-indigo-500" />
+            @if (name.invalid && (name.touched || submitted)) {
+              <p class="mt-1 text-xs text-red-500">
+                @if (name.errors?.['required']) { Nama wajib diisi. }
+                @else if (name.errors?.['minlength']) { Nama minimal 3 karakter. }
+              </p>
+            }
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input
+              formControlName="email"
+              type="email"
+              class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-indigo-500" />
+            @if (email.invalid && (email.touched || submitted)) {
+              <p class="mt-1 text-xs text-red-500">
+                @if (email.errors?.['required']) { Email wajib diisi. }
+                @else if (email.errors?.['email']) { Format email tidak valid. }
+              </p>
+            }
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">No HP</label>
+            <input
+              formControlName="phone"
+              inputmode="numeric"
+              class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-indigo-500" />
+            @if (phone.invalid && (phone.touched || submitted)) {
+              <p class="mt-1 text-xs text-red-500">
+                @if (phone.errors?.['required']) { No HP wajib diisi. }
+                @else if (phone.errors?.['pattern']) { No HP harus berupa angka. }
+              </p>
+            }
+          </div>
+
+          <label class="flex items-center gap-2 text-sm text-gray-700">
+            <input type="checkbox" formControlName="favorite" />
+            Tandai sebagai favorite
+          </label>
+
+          <button
+            type="submit"
+            [disabled]="form.invalid"
+            class="w-full py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+            Tambah Kontak
+          </button>
+        </form>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Daftar Kontak</h2>
+        <app-contact-list
+          [contacts]="contacts()"
+          (delete)="removeContact($event)"
+          (toggleFavorite)="toggleFavorite($event)"></app-contact-list>
+      </div>
+    </div>
   </main>
 </div>
