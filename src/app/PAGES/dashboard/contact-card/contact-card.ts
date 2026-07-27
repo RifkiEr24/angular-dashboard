@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 import { Contact } from '../contact.model';
 import { FormatPhonePipe } from '../format-phone-pipe';
@@ -9,6 +9,7 @@ import { HighlightFavoriteDirective } from '../highlight-favorite-directive';
   selector: 'app-contact-card',
   imports: [CommonModule, ButtonComponent, FormatPhonePipe, HighlightFavoriteDirective],
   templateUrl: './contact-card.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactCardComponent {
   @Input() contact!: Contact;

@@ -14,12 +14,13 @@
     "build:staging": "ng build --configuration=staging",
     "build:prod": "ng build --configuration=production",
     "staging": "git pull && npm run build:staging",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "deploy": "npm run build:prod && firebase deploy --only hosting"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
   "dependencies": {
-    "@angular/animations": "^21.2.18",
+    "@angular/animations": "^22.0.0",
     "@angular/common": "^22.0.0",
     "@angular/compiler": "^22.0.0",
     "@angular/core": "^22.0.0",

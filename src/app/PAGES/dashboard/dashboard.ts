@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '@api/auth/auth.service';
 import { UserProfile, UserService } from '@api/user.service';
@@ -11,6 +11,7 @@ import { ContactListComponent } from './contact-list/contact-list';
   imports: [ReactiveFormsModule, ContactListComponent],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Dashboard implements OnInit {
   private readonly auth = inject(AuthService);
